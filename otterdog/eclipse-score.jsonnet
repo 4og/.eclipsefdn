@@ -992,6 +992,18 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
             "pull_request_target",
           ],
         },
+        # QNX jobs use pull_request_target for fork and Dependabot PRs.
+        # A separate policy keeps label_pr.yml restricted to pull_request_target.
+        orgs.newRepoActionsPolicy('codeql-downstream-qnx') {
+          include_workflows: [
+            ".github/workflows/codeql-downstream-qnx.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "pull_request",
+            "workflow_dispatch",
+          ],
+        },
       ],
       description: "Home of score-tools, the new pypi based tools approach",
       code_scanning_default_setup_enabled: true,
