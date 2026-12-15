@@ -484,17 +484,17 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
     orgs.newOrgSecret('SCORE_QNX_LICENSE') {
       selected_repositories+: qnx_enabled_repos,
-      value: "********",
+      value: "pass:bots/automotive.score/qnx.com/license-key",
       visibility: "selected",
     },
     orgs.newOrgSecret('SCORE_QNX_PASSWORD') {
       selected_repositories+: qnx_enabled_repos,
-      value: "********",
+      value: "pass:bots/automotive.score/qnx.com/password",
       visibility: "selected",
     },
     orgs.newOrgSecret('SCORE_QNX_USER') {
       selected_repositories+: qnx_enabled_repos,
-      value: "********",
+      value: "pass:bots/automotive.score/qnx.com/email",
       visibility: "selected",
     },
     orgs.newOrgSecret('RENOVATE_TOKEN') {
